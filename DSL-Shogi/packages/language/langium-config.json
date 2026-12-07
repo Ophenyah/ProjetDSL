@@ -1,0 +1,16 @@
+{
+    "projectName": "ShogiDescribe",
+    "languages": [
+        {
+            "id": "shogi-describe",
+            "grammar": "src/shogi-describe.langium",
+            "fileExtensions": [
+                ".shogi"
+            ],
+            "textMate": {
+                "out": "syntaxes/shogi-describe.tmLanguage.json"
+            }
+        }
+    ],
+    "out": "src/generated"
+}

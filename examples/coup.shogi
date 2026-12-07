@@ -1,0 +1,43 @@
+{size: 5
+timetravel
+3D
+players: "North" "South"
+promotionRows: 1
+pieces: 
+[
+    P("King" "K" 1 "Q2") 
+    P("Rook" "R" 1 "R" Dragon) 
+    P("Bishop" "B" 1 "((cBcdB)-B)" Horse)
+    P("GoldGeneral" "G" 1 "WtF" )
+    P("SilverGeneral" "S" 1 "FfW" PSilver )
+    P("Pawn" "P" 1 "fW" PPawn)
+    
+    P("Dragon" "D" 1 "-")
+    P("Horse" "H" 1 "-")
+    P("PSilver" "+S" 1 "-")
+    P("PPawn" "+P" 1 "-")
+    
+    ]
+}
+{
+(0 0 0 King South N)
+(0 1 0 GoldGeneral South N)
+(0 2 0 SilverGeneral South N)
+(0 3 0 Bishop South N)
+(0 4 0 Rook South N)
+(1 0 0 Pawn South N)
+
+(4 4 0 King North S)
+(4 3 0 GoldGeneral North S)
+(4 2 0 SilverGeneral North S)
+(4 1 0 Bishop North S)
+(4 0 0 Rook North S)
+(3 4 0 Pawn North S)
+
+}
+
+
+Pawn (1 0 0) - (2 0 0) 
+Pawn (3 0 0) - (5 0 0) +
+Pawn (3 0 0 0 0) - (5 0 0) +
+checkmate North by South

@@ -1,0 +1,51 @@
+{
+    "name": "vscode-DSL-Shogi",
+    "description": "The extension specific package",
+    "version": "0.0.1",
+    "displayName": "DSL-Shogi",
+    "type": "module",
+    "engines": {
+        "vscode": "^1.91.0"
+    },
+    "categories": [
+        "Programming Languages"
+    ],
+    "contributes": {
+        "languages": [{
+            "id": "shogi-describe",
+            "aliases": ["shogi-describe", "shogi-describe"],
+            "extensions": [".shogi"],
+            "configuration": "./language-configuration.json"
+        }],
+        "grammars": [{
+            "language": "shogi-describe",
+            "scopeName": "source.shogi-describe",
+            "path": "syntaxes/shogi-describe.tmLanguage.json"
+        }]
+    },
+    "activationEvents": [
+        "onLanguage:shogi-describe"
+    ],
+    "main": "./out/extension/main.cjs",
+    "scripts": {
+        "clean": "shx rm -fr *.tsbuildinfo out syntaxes",
+        "vscode:prepublish": "npm run build",
+        "build:prepare": "shx mkdir -p ./syntaxes/ && shx cp -f ../language/syntaxes/shogi-describe.tmLanguage.json ./syntaxes/shogi-describe.tmLanguage.json",
+        "build": "npm run build:prepare && tsc -b tsconfig.json && node esbuild.mjs",
+        "build:clean": "npm run clean && npm run build",
+        "watch": "npm run build:prepare && concurrently -n tsc,esbuild -c blue,yellow \"tsc -b tsconfig.json --watch\" \"node esbuild.mjs --watch\""
+    },
+    "dependencies": {
+        "shogi-describe-language": "0.0.1",
+        "vscode-languageclient": "~10.1.0",
+        "vscode-languageserver": "~10.1.0"
+    },
+    "devDependencies": {
+        "@types/vscode": "~1.91.0",
+        "concurrently": "~10.0.4",
+        "esbuild": "0.28.2"
+    },
+    "vsce": {
+      "dependencies": false
+    }
+}
